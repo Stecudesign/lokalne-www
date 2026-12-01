@@ -3335,6 +3335,29 @@ html.js .svc-acc-item:not(.is-open) .svc-acc-panel {
   }
   .svc-hero--proces .svc-hero-b-lead,
   .svc-hero--kontakt .svc-hero-b-lead { text-shadow: 0 1px 3px rgba(6,17,45,0.35); }
+
+  /* oferta.html, „Zobacz realizacje” (01.12.2026): na telefonie jak „Projekty stron” na index.html
+     (.btn-hero-ghost) — biała matowa pigułka, cień, ciemny tekst 600, BEZ strzałki (decyzja Pawła).
+     Wysokość 54px i 16px z .svc-hero-btn zostają; szerokość wg treści.
+     Fokus zostaje biały — niebieski obrys ginąłby na niebieskim hero. */
+  .offer-page .svc-hero--photo .svc-hero-btn--outline {
+    width: auto;
+    padding: 0 1.625rem;
+    /* 0.94, nie 0.85 jak na index.html: tam pod pigułką jest biel, tu niebieskie hero —
+       przy 0.85 pigułka wychodziła błękitna zamiast białej */
+    background: rgba(255,255,255,0.94);
+    -webkit-backdrop-filter: blur(8px);
+            backdrop-filter: blur(8px);
+    border: 1px solid rgba(15,23,42,0.10);
+    box-shadow: 0 2px 10px rgba(15,23,42,0.08);
+    color: var(--color-text-primary);
+    font-weight: 600;
+  }
+  .offer-page .svc-hero--photo .svc-hero-btn--outline:hover {
+    background: #fff;
+    color: var(--color-text-primary);
+    box-shadow: 0 8px 24px rgba(15,23,42,0.14);
+  }
 }
 
 /* ---- HERO na ekranach >=2400px (np. 3440x1440, 07.11.2026) ----
