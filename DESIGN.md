@@ -46,11 +46,12 @@ typography:
     lineHeight: 1.6
   label:
     fontFamily: "Manrope, system-ui, sans-serif"
-    fontSize: "1.0625rem"
+    fontSize: "1rem"
     fontWeight: 700
     lineHeight: 1.2
 rounded:
   base: "6px"
+  pill: "99rem"
 spacing:
   pad: "clamp(1.25rem, 3.4vw, 4rem)"
   section: "clamp(5rem, 9.5vw, 9.5rem)"
@@ -61,21 +62,19 @@ components:
     backgroundColor: "{colors.yellow}"
     textColor: "{colors.ink}"
     typography: "{typography.label}"
-    rounded: "{rounded.base}"
-    padding: "0.9rem 1.7rem"
-    height: "3.5rem"
+    rounded: "{rounded.pill}"
+    padding: "0.625rem 1.75rem 0.625rem 0.625rem"
+    height: "3.375rem"
   button-primary-hover:
     backgroundColor: "{colors.yellow-deep}"
     textColor: "{colors.ink}"
   button-ghost:
-    backgroundColor: "transparent"
+    backgroundColor: "{colors.ground}"
     textColor: "{colors.ink}"
     typography: "{typography.label}"
-    rounded: "{rounded.base}"
-    padding: "0.9rem 1.7rem"
-    height: "3.5rem"
-  button-ghost-hover:
-    textColor: "{colors.blue-deep}"
+    rounded: "{rounded.pill}"
+    padding: "0.875rem 1.625rem"
+    height: "3.375rem"
   input:
     backgroundColor: "{colors.ground}"
     textColor: "{colors.ink}"
@@ -111,11 +110,11 @@ Motion is an enhancement. The class `html.live` switches on scroll effects and t
 ## Colors
 
 - **Brand Blue** (`blue`): the second line of the main headline, the active service, step numerals, links, underlines, icons, field focus; the full background of the closing invitation and of the "O mnie" opening, always with white text.
-- **Blue Deep** (`blue-deep`): text of the outlined button on hover.
+- **Blue Deep** (`blue-deep`): kept in the palette, not used at present.
 - **Yellow** (`yellow`, hover `yellow-deep`): fill of the main button, text selection, thick underline of an emphasised phrase on blue.
 - **Navy** (`navy`): footer.
 - **Ground** and **Mist**: page background; alternating sections, the form panel, picture backing.
-- **Line** (`line`): 1px separators and the outline of the secondary button. **Field line** is darker so that fields can be recognised (3:1).
+- **Line** (`line`): 1px separators. **Field line** is darker so that fields can be recognised (3:1).
 - **Ink**, **Ink Second**, **Ink Third**: headlines and text; leads and descriptions; inactive service names.
 - **Error**: form messages and outlines of faulty fields.
 
@@ -151,17 +150,19 @@ The home opening fills the screen below the header: text on the left, the hand o
 
 ## Elevation & Depth
 
-The page is flat. One soft two-layer shadow belongs to the browser window and its address bar. Buttons, lists, forms and photographs carry none.
+The page is flat. One soft two-layer shadow belongs to the browser window and its address bar. Buttons, as on the root site, have a light neutral shadow: the secondary and the header button at rest, every button on hover. Lists, forms and photographs carry none.
 
 ## Shapes
 
-6px corners on buttons, fields, panels, windows and photographs. The window grows to about 26px corners when it becomes a phone. Separators are 1px; accent strokes under menu items and above the three reasons are 3px. Icons are few and drawn as SVG.
+Buttons are full pills and the pause control is a circle. 6px corners on fields, panels, windows and photographs. The window grows to about 26px corners when it becomes a phone. Separators are 1px; accent strokes under menu items and above the three reasons are 3px. Icons are few and drawn as SVG.
 
 ## Components
 
 ### Buttons
-- **Primary:** yellow, ink text, weight 700, at least 3.5rem high (2.9rem in the header); darker yellow on hover, scale 0.97 on press.
-- **Secondary:** 2px outline, turns blue on hover. One primary per group.
+The buttons are those of the root site, on the owner's request.
+- **Primary:** yellow pill, ink text 700 at 1rem, 3.375rem high (3.25rem in the header), with an arrow in a tinted circle before the text. Hover: darker yellow, scale 1.02, soft shadow. In the form it fills the width.
+- **Secondary:** white pill with a hairline edge and a light shadow, text 600, arrow after the text that moves 3px on hover. One primary per group.
+- The build script adds both arrows (`icons` in `_build.mjs`); write only the text in the markup.
 - **Focus:** 3px outline with a 4px offset; white on blue and navy.
 
 ### Hand with a phone (signature)
@@ -176,13 +177,13 @@ The page is flat. One soft two-layer shadow belongs to the browser window and it
 - It stays beside the steps on the home page (4 steps) and on Proces (6 steps) and changes with them; `data-s` on each step names the state. On small screens each step carries its own window.
 
 ### Navigation
-- Opaque bar in the page colour; a blue 3px line grows under links and stays under the current page. It slides away on scroll down and returns on scroll up or focus. Below 1024px two strokes open a full-screen menu; Escape closes it.
+- Opaque bar in the page colour; a blue 3px line grows under links and stays under the current page. It slides away on scroll down and returns on scroll up or focus, except over the project frames, where it stays hidden so that it does not cover them. Below 1024px two strokes open a full-screen menu; Escape closes it.
 
 ### Project Frames
-- Photographic scenes almost the height of the screen that stick and overlap; the name sits bottom left over a dark gradient. On phones: a 4:3 picture with the name beneath.
+- Photographic scenes almost the height of the screen that stick and overlap; the name sits bottom left over a dark gradient. They keep to the content width (1920px at most) and the top of the picture is never cropped; any excess is cut at the bottom, under the name. On phones: a 4:3 picture with the name beneath.
 
 ### Lists
-- **Services:** large names between 1px lines, blue when active, with one sticky picture that follows the active row.
+- **Services:** large names between 1px lines, blue when active, on the left, with one sticky picture on the right that follows the active row.
 - **Questions:** native disclosure rows; the blue plus turns into a cross.
 
 ### Form
@@ -211,5 +212,5 @@ The page is flat. One soft two-layer shadow belongs to the browser window and it
 - **Don't** add small uppercase labels above headings.
 - **Don't** use Young Serif or a sample site's colours outside its screen.
 - **Don't** replace the live sample site with screenshots, or give it fixed pixel sizes.
-- **Don't** give the window shadow to buttons, lists or forms.
+- **Don't** give the window shadow to buttons, lists or forms; buttons have their own light one.
 - **Don't** present concept projects as clients, or attach results to them.

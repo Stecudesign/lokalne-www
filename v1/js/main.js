@@ -16,7 +16,9 @@
 
   /* pasek chowa się przy przewijaniu w dół */
   let last = scrollY;
-  addEventListener('scroll', () => { const y = scrollY; if (Math.abs(y - last) > 6) { top.classList.toggle('up', y > last && y > 300); last = y; } top.classList.toggle('stuck', y > 40); }, { passive: true });
+  // nad kadrami projektów menu zostaje schowane, inaczej zasłaniałoby górę zdjęć
+  const projs = $$('.proj'), overProj = () => projs.length && innerWidth > 767 && projs[0].getBoundingClientRect().top < 84 && projs.at(-1).getBoundingClientRect().bottom > 84;
+  addEventListener('scroll', () => { const y = scrollY; if (Math.abs(y - last) > 6) { top.classList.toggle('up', y > 300 && (y > last || overProj())); last = y; } top.classList.toggle('stuck', y > 40); }, { passive: true });
 
   /* oferta: obraz podąża za aktywną usługą */
   const items = $$('.offer-list a'), pics = $$('.offer-pic img');

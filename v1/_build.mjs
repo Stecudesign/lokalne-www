@@ -37,9 +37,12 @@ const form=`<form class="form" data-form novalidate>
 <small>Dane z formularza wykorzystam wyłącznie do odpowiedzi na Twoją wiadomość.</small></form>`;
 const talk=(h,btn)=>`<section class="talk"><div class="wrap"><h2>${h}</h2><a class="btn" href="kontakt.html">${btn}</a></div></section>`;
 const foot=`<footer class="foot"><div class="wrap"><div>${logo}</div><nav aria-label="Stopka">${links.map(([h,t])=>`<a href="${h}">${t}</a>`).join('')}</nav><nav aria-label="Usługi">${services.map(([n,t])=>`<a href="oferta.html#svc-${n}">${t}</a>`).join('')}</nav><p><span>© 2026 lokalnewww.pl</span><span>Realizacja: lokalnewww.pl</span></p></div></footer>`;
+/* strzałki w przyciskach: żółty ma kółko przed tekstem, .ghost strzałkę za tekstem */
+const arrow='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>';
+const icons=h=>h.replace(/(<(a|button) class="btn([^"]*)"[^>]*>)([^<]*)(<\/\2>)/g,(m,open,t,cls,txt,end)=>cls.includes('ghost')?open+txt+arrow+end:`${open}<span class="ico" aria-hidden="true">${arrow}</span>${txt}${end}`);
 const page=(file,title,desc,main)=>{
 const nav=links.map(([h,t])=>`<a href="${h}"${h===file?' aria-current="page"':''}>${t}</a>`).join('');
-fs.writeFileSync('v1/'+file,nb(`<!DOCTYPE html>
+fs.writeFileSync('v1/'+file,icons(nb(`<!DOCTYPE html>
 <html lang="pl">
 <head>
 <meta charset="utf-8">
@@ -65,7 +68,7 @@ ${main}
 ${foot}
 </body>
 </html>
-`))};
+`)))};
 const h1=(a,b)=>`<h1><span>${a}</span> <span class="hl">${b}</span></h1>`;
 
 // strona pokazowa „Mak”, która powstaje w oknie przy krokach procesu
@@ -90,7 +93,7 @@ page('index.html','Strony WWW dla lokalnych firm | lokalnewww.pl','Tworzę profe
 <div class="acts"><a class="btn" href="#uslugi">Sprawdź ofertę</a><a class="btn ghost" href="#realizacje">Projekty stron</a></div></div>
 <div class="hand" data-hand><img src="img/dlon.webp" srcset="img/dlon-720.webp 720w, img/dlon.webp 1080w" sizes="(max-width:767px) 100vw, 44vw" width="1080" height="1440" alt="Przykładowa strona WWW na smartfonie" fetchpriority="high"></div></div></section>
 <section class="why"><div class="wrap"><h2>Strona WWW pracuje dla Twojej firmy każdego dnia.</h2><p class="lead">Prezentuje ofertę, buduje zaufanie i pomaga zdobywać nowych klientów.</p><div class="why-row"><div><h3>Pracuje dla Ciebie 24/7</h3><p>Twoja strona pracuje, nawet gdy śpisz. Klienci znajdą ofertę Twojej firmy o każdej porze.</p></div><div><h3>Lokalne SEO</h3><p>Pojawiasz się w Google, gdy ktoś w okolicy szuka Twojej usługi lub produktu. To konkretni klienci.</p></div><div><h3>Profesjonalny wizerunek</h3><p>Klient wyrabia sobie opinię, zanim się z Tobą skontaktuje. Profesjonalna strona pomaga od razu wzbudzić zaufanie.</p></div></div></div></section>
-<section class="offer" id="uslugi"><div class="wrap"><h2>Wszystko, czego potrzebuje Twoja firma.</h2><p class="lead">Od projektu po wdrożenie - kompleksowa obsługa w jednym miejscu.</p><div class="offer-grid"><div class="offer-pic" aria-hidden="true">${homeOrder.map(([n],i)=>svcImg(n,i?'':'class="on"',homeSizes)).join('')}</div><ul class="offer-list">${homeOrder.map(([n,t,d],i)=>`<li><a href="oferta.html#svc-${n}"${i?'':' class="on"'}><h3>${t}</h3><p>${d}</p><span class="more">Zobacz szczegóły</span>${svcImg(n,'',homeSizes)}</a></li>`).join('')}</ul></div></div></section>
+<section class="offer" id="uslugi"><div class="wrap"><h2>Wszystko, czego potrzebuje Twoja firma.</h2><p class="lead">Od projektu po wdrożenie - kompleksowa obsługa w jednym miejscu.</p><div class="offer-grid"><ul class="offer-list">${homeOrder.map(([n,t,d],i)=>`<li><a href="oferta.html#svc-${n}"${i?'':' class="on"'}><h3>${t}</h3><p>${d}</p><span class="more">Zobacz szczegóły</span>${svcImg(n,'',homeSizes)}</a></li>`).join('')}</ul><div class="offer-pic" aria-hidden="true">${homeOrder.map(([n],i)=>svcImg(n,i?'':'class="on"',homeSizes)).join('')}</div></div></div></section>
 <section class="work" id="realizacje"><div class="wrap work-head"><h2>Projekty, które pokazują mój styl pracy</h2></div>
 ${projects.map(p=>`<article class="proj"><figure>${projImg(p,'96vw')}<figcaption><h3>${p[1]}</h3></figcaption></figure></article>`).join('\n')}</section>
 <section class="traits" id="wyrozniam-sie"><div class="wrap"><h2>Bezpośrednia współpraca, lepszy efekt</h2><p class="lead">Pracujesz ze mną, więc szybciej podejmujemy decyzje i łatwiej dopracowujemy szczegóły.</p>${list([['Szybka realizacja','Pierwszą wersję strony zobaczysz bardzo szybko. Działam sprawnie, bo Twój czas jest cenny.'],['Wiesz, kto pracuje nad Twoją stroną','Nie trafiasz do anonimowego zespołu ani działu obsługi. Rozmawiasz ze mną na każdym etapie: od pierwszej rozmowy po publikację strony.'],['Znam lokalny rynek','Specjalizuję się w małych firmach. Rozumiem potrzeby lokalnego biznesu.'],['Konkretny efekt, nie tylko wygląd','Strona ma nie tylko dobrze wyglądać, ale też pomagać klientom zrozumieć ofertę, zaufać Twojej firmie i łatwiej się z Tobą skontaktować.']])}</div></section>
