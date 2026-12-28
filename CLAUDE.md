@@ -213,6 +213,22 @@ PRD_lokalnewww.md
 
 ---
 
+## Redesign — katalog `v1/` (22.12.2026, opublikowany 28.12.2026)
+
+Nowa strona z **osobnym design systemem**, opublikowana z gałęzi `master` pod `https://stecudesign.github.io/lokalne-www/v1/` (z `noindex`). Obecna strona (root) działa po staremu; reguły z reszty tego pliku (nav, paleta, klasy `svc-*`/`me-*`, `design-system.html`) **nie dotyczą `v1/`**. Design system v1 opisuje `DESIGN.md`.
+
+- **Pliki HTML są generowane:** treść i markup zmieniaj w `v1/_build.mjs`, potem `node v1/_build.mjs` z katalogu głównego. Ręczna edycja `v1/*.html` zniknie przy następnym uruchomieniu. `v1/style.css` i `v1/js/main.js` edytuje się bezpośrednio. Skrypt sam wstawia twarde spacje oraz wspólny nagłówek i stopkę.
+- **Teksty są przeniesione z obecnej strony (życzenie Pawła, 22.12.2026)** — nie pisz ich od nowa. Celowo pominięte: linki społecznościowe do samych linkedin.com/facebook.com i martwy link „Polityka prywatności”.
+- **Font i kolory:** Manrope (lokalnie, `v1/fonts`) i kolory marki: niebieski `#2563EB`, żółty `#FACC15` tylko na przyciski i podkreślenia, granat `#1A2540` w stopce. Young Serif wyłącznie w stronie pokazowej. GSAP 3.15.0, ScrollTrigger i Lenis też są lokalne (`v1/js`).
+- **Hero = dłoń przewijająca telefon** (`startHand` w `main.js`): film `v1/media/dlon.mp4` (720×1920: góra to kolor, dół to maska przezroczystości) rysowany w WebGL nad zwykłym obrazem strony `v1/img/ekran-plywanie.webp`; rogi ekranu w 120 klatkach są w `v1/media/dlon.json`, a tablice `T`/`S` wiążą przewijanie strony z ruchem kciuka. Inna strona w telefonie = podmień sam zrzut (szerokość 585 px, dowolna wysokość). Nowy film = nowe rogi i nowa krzywa. Zdjęcie zastępcze (bez JS, ograniczony ruch, oszczędzanie danych): `v1/img/dlon.webp`. Przycisk pauzy musi zostać (WCAG 2.2.2).
+- **Film powstał w Muse Video 2.0 przez KIE** (30 kredytów) ze zdjęcia `img/heroplywanie2.webp` z zielonym ekranem; prompt jest w `v1/media/dlon.mp4.json`. Skrypty obróbki leżą w `.impeccable/gen/hero` (poza gitem).
+- **Okno przy krokach** (strona główna: 4 kroki, Proces: 6) pokazuje powstawanie strony; stan wybiera `data-s` na `<li>`. Strona pokazowa „Mak” to żywy HTML w kontenerze (container queries), skalowany jednostką `--u`. To przykład, nie wdrożenie — podpis „projekt pokazowy” musi zostać.
+- **Animacje** włącza klasa `html.live`; bez JS i przy `prefers-reduced-motion` strona jest statyczna i kompletna.
+- **Grafiki usług na stronie głównej i Ofercie, wspólny zestaw** (`v1/img/oferta-*.webp`, helper `svcImg`, bez panelu pod spodem na życzenie Pawła; góra Oferty: `oferta-gora.webp`): GPT Image 2 w 4K przez KIE (`gpt-image-2-image-to-image`, 16 kredytów), wzorem były wcześniejsze grafiki z Groka w stylu `img/bento-seo.png`. Przezroczyste tło model robi tylko w 1K, dlatego 4K powstaje na zieleni usuwanej lokalnie. Prompt w `*.webp.json`. Portret na „O mnie” był retuszowany tylko lokalnie (krawędź, znak na bluzie), twarz bez zmian.
+- **Przed uruchomieniem na głównym adresie:** usunąć `noindex`, podmienić telefon i adres (dziś zmyślone, jak na obecnej stronie), sprawdzić link `../blog/`, zdecydować o wysyłce formularza (dziś otwiera program pocztowy) i dodać politykę prywatności.
+
+---
+
 ## Sekcje strony (kolejność w index.html)
 
 | ID | Klasa/styl sekcji | Status |
