@@ -41,6 +41,7 @@ defaults:
 
 exclude:
   - CLAUDE.md
+  - DESIGN.md
   - PRD_lokalnewww.md
   - PRODUCT.md
   - README.md
