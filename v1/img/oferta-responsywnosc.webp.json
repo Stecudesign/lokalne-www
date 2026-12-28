@@ -1,0 +1,10 @@
+{
+  "model": "gpt-image-2-image-to-image",
+  "resolution": "4K",
+  "reference": [
+    "grok-responsywnosc.png"
+  ],
+  "prompt": "The attached picture is the style reference. Create a NEW, more refined and more detailed illustration in the same visual family: premium glossy soft-3D product illustration, slate-blue metallic device frames, deep navy screens, interface elements in vivid blue (#2563EB), light blue, warm yellow (#FACC15), white and slate, large white rounded-square badges with a soft bevel and one bold icon each. What changes compared with the reference: the device is turned slightly, a gentle three-quarter view that shows its thin side and real depth; the screen is richer and crisper, a believable, carefully designed interface with clear hierarchy, neat alignment, layered cards that float slightly above the screen, fine highlights on the glass and metal. Keep it clean and instantly readable at small size: one idea, generous spacing, no clutter. Exactly three white badges float around the edges of the device at slightly different depths. The whole subject is centred, complete, nothing cropped, with a small even margin, and fills most of the frame. All interface text is drawn as plain rounded bars: absolutely no letters, no words, no numbers, no brand logos. The background is one perfectly flat, uniform, pure chroma green (#00FF00) from edge to edge: no gradient, no floor, no shadow, no reflection or glow on the green, and no green and no green reflections anywhere on the subject. Subject: a desktop monitor on a stand in the middle, a tablet in front of it on the left and a smartphone in front of it on the right, bottoms aligned on the same ground line. All three screens show the same website, a blue picture card with white hills, two white headline bars, a yellow button and small cards, rearranged to fit each screen. Badge icons: a yellow double-headed horizontal arrow, a blue smartphone (a mobile phone device seen from the front, not a telephone handset), a blue desktop monitor.",
+  "edit": "Zielone tło usunięte lokalnie, przycięte do treści, zmniejszone.",
+  "createdAt": "2026-12-22T18:32:36.821Z"
+}

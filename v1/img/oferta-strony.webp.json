@@ -1,0 +1,10 @@
+{
+  "model": "gpt-image-2-image-to-image",
+  "resolution": "4K",
+  "reference": [
+    "grok-strony.png"
+  ],
+  "prompt": "The attached picture is the style reference. Create a NEW, more refined and more detailed illustration in the same visual family: premium glossy soft-3D product illustration, slate-blue metallic device frames, deep navy screens, interface elements in vivid blue (#2563EB), light blue, warm yellow (#FACC15), white and slate, large white rounded-square badges with a soft bevel and one bold icon each. What changes compared with the reference: the device is turned slightly, a gentle three-quarter view that shows its thin side and real depth; the screen is richer and crisper, a believable, carefully designed interface with clear hierarchy, neat alignment, layered cards that float slightly above the screen, fine highlights on the glass and metal. Keep it clean and instantly readable at small size: one idea, generous spacing, no clutter. Exactly three white badges float around the edges of the device at slightly different depths. The whole subject is centred, complete, nothing cropped, with a small even margin, and fills most of the frame. All interface text is drawn as plain rounded bars: absolutely no letters, no words, no numbers, no brand logos. The background is one perfectly flat, uniform, pure chroma green (#00FF00) from edge to edge: no gradient, no floor, no shadow, no reflection or glow on the green, and no green and no green reflections anywhere on the subject. Subject: an open laptop. On its screen a finished website of a small local business: slim navigation row with a yellow button, a large headline made of two thick white bars beside a picture card with blue hills and a yellow sun, a yellow call-to-action button, and a row of three service cards with simple icons. Badge icons: a yellow mouse pointer, a blue browser window, a blue heart.",
+  "edit": "Zielone tło usunięte lokalnie, przycięte do treści, zmniejszone.",
+  "createdAt": "2026-12-22T18:32:34.107Z"
+}

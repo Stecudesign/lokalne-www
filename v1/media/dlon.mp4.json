@@ -1,0 +1,8 @@
+{
+  "model": "muse/video-2-0",
+  "credits": 30,
+  "prompt": "Use @Image1 as the exact first frame. Static locked-off tripod shot, no camera movement, no zoom, no cuts. A right hand holds a black smartphone against a pure white seamless studio background. The phone stays completely still in the frame, its position, angle and size never change.\n\nAction: the thumb of the same hand lifts off the phone's right edge, reaches over the lower half of the screen and makes a natural upward swipe, scrolling a page with the pad of the thumb: it touches near the lower middle of the screen, glides smoothly upward, lifts slightly and returns down. It makes two calm, unhurried swipes, about one every two seconds, then goes back to rest exactly where it was in the first frame. The four fingers behind the phone only flex very subtly. Realistic anatomy, one thumb, natural skin.\n\nThe phone screen is a chroma key panel: perfectly flat, uniform, pure bright green (#00FF00) for the whole video, with no reflections, no content, no icons, no text, no gradients. Only the thumb passes in front of the green. The black camera pill at the top stays. The background stays pure white with no shadows. Soft even daylight. Silent.\n",
+  "firstFrame": "img/heroplywanie2.webp (zielony ekran)",
+  "edit": "Zielony ekran wycięty do maski: górna połowa kadru to kolor, dolna to przezroczystość. Stronę na ekranie wstawia main.js.",
+  "createdAt": "2026-12-22T17:25:27.496Z"
+}
