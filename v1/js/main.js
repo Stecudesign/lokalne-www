@@ -20,18 +20,13 @@
   const projs = $$('.proj'), overProj = () => projs.length && innerWidth > 767 && projs[0].getBoundingClientRect().top < 84 && projs.at(-1).getBoundingClientRect().bottom > 84;
   addEventListener('scroll', () => { const y = scrollY; if (Math.abs(y - last) > 6) { top.classList.toggle('up', y > 300 && (y > last || overProj())); last = y; } top.classList.toggle('stuck', y > 40); }, { passive: true });
 
-  /* oferta: obraz podąża za aktywną usługą */
-  const items = $$('.offer-list a'), pics = $$('.offer-pic img');
-  const pick = i => { items.forEach((a, k) => a.classList.toggle('on', k === i)); pics.forEach((p, k) => p.classList.toggle('on', k === i)); };
-  items.forEach((a, i) => { a.addEventListener('pointerenter', () => pick(i)); a.addEventListener('focus', () => pick(i)); });
-
   // zdjęcia pod maską nie ładują się leniwie same, więc wczytuję je, gdy się zbliżają
   const early = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return;
     early.unobserve(e.target);
     (e.target.matches('img') ? [e.target] : $$('img', e.target)).forEach(p => { p.loading = 'eager'; });
   }), { rootMargin: '120% 0px' });
-  $$('[data-mask],.offer-pic').forEach(e => early.observe(e));
+  $$('[data-mask]').forEach(e => early.observe(e));
 
   /* proces: okno po prawej pokazuje stan strony na danym kroku */
   const pw = $('.pw-big'), stepEls = $$('.steps ol > li');
@@ -142,10 +137,6 @@
   /* projekty: poprzedni kadr cofa się, gdy najeżdża następny */
   gsap.matchMedia().add('(min-width:768px)', () => {
     $$('.proj').forEach((p, i, all) => { if (all[i + 1]) gsap.to($('figure', p), { scale: .93, ease: 'none', scrollTrigger: { trigger: all[i + 1], start: 'top 70%', end: 'top 5%', scrub: true } }); });
-    // aktywna jest usługa najbliżej środka ekranu, także po skoku do kotwicy
-    let cur = 0;
-    const near = () => { const m = innerHeight * .52; let b = 0, d = 1e9; items.forEach((a, i) => { const r = a.getBoundingClientRect(), k = Math.abs((r.top + r.bottom) / 2 - m); if (k < d) { d = k; b = i; } }); if (b !== cur) { cur = b; pick(b); } };
-    if (items.length) ScrollTrigger.create({ trigger: '.offer-list', start: 'top bottom', end: 'bottom top', onUpdate: near, onToggle: near });
   });
 
   /* cyfry w procesie nabierają koloru */

@@ -109,13 +109,13 @@ Motion is an enhancement. The class `html.live` switches on scroll effects and t
 
 ## Colors
 
-- **Brand Blue** (`blue`): the second line of the main headline, the active service, step numerals, links, underlines, icons, field focus; the full background of the closing invitation and of the "O mnie" opening, always with white text.
+- **Brand Blue** (`blue`): the second line of the main headline, the leading service tile, step numerals, links, underlines, icons, field focus; the full background of the closing invitation and of the "O mnie" opening, always with white text.
 - **Blue Deep** (`blue-deep`): kept in the palette, not used at present.
 - **Yellow** (`yellow`, hover `yellow-deep`): fill of the main button, text selection, thick underline of an emphasised phrase on blue.
 - **Navy** (`navy`): footer.
 - **Ground** and **Mist**: page background; alternating sections, the form panel, picture backing.
 - **Line** (`line`): 1px separators. **Field line** is darker so that fields can be recognised (3:1).
-- **Ink**, **Ink Second**, **Ink Third**: headlines and text; leads and descriptions; inactive service names.
+- **Ink**, **Ink Second**, **Ink Third**: headlines and text; leads and descriptions; quiet notes.
 - **Error**: form messages and outlines of faulty fields.
 
 ### Named Rules
@@ -182,8 +182,14 @@ The buttons are those of the root site, on the owner's request.
 ### Project Frames
 - Photographic scenes almost the height of the screen that stick and overlap; the name sits bottom left over a dark gradient. They keep to the content width (1920px at most) and the top of the picture is never cropped; any excess is cut at the bottom, under the name. On phones: a 4:3 picture with the name beneath.
 
+### Services Bento (home page)
+- Six tiles, each one link to its place on Oferta. Six columns: SEO is tall (2 columns, 2 rows), "Strony internetowe" is wide (4) and the only blue tile, with white text and the largest name; Design and Responsywność take 2 each, Opieka and Analityka 3 each. The other tiles are Mist, 6px corners, no shadow or outline.
+- Wide tiles set text on the left and the picture on the right; the others set the picture under the text. Pictures are always shown whole, never cropped.
+- 768-1023px: three equal pairs. Phones: one column, "Strony internetowe" first.
+- "Zobacz szczegóły" is the link of the root site: bold blue text and a pale circle with an arrow (white on the blue tile). The whole tile triggers it.
+- Hover, focus and press: the tile darkens slightly, the picture rises a little, the circle fills and moves 4px right while its arrow leaves on the right and a second one enters from the left.
+
 ### Lists
-- **Services:** large names between 1px lines, blue when active, on the left, with one sticky picture on the right that follows the active row.
 - **Questions:** native disclosure rows; the blue plus turns into a cross.
 
 ### Form
@@ -205,7 +211,7 @@ The buttons are those of the root site, on the owner's request.
 - **Do** keep the "projekt pokazowy" label with the sample site.
 - **Do** build every section complete and readable without `html.live`, then add motion.
 - **Do** keep a pause control on anything that moves by itself for longer than five seconds.
-- **Do** separate items with 1px lines and space before reaching for a container.
+- **Do** separate items with 1px lines and space before reaching for a container; the services bento is the exception, on the owner's request.
 
 ### Don't:
 - **Don't** use yellow for text on light backgrounds.

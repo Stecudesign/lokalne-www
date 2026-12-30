@@ -137,18 +137,28 @@ p{text-wrap:pretty}
 
 /* Oferta na stronie głównej */
 .offer{padding-block:var(--gap)}
-.offer-grid{display:grid;grid-template-columns:7fr 5fr;gap:clamp(2rem,5vw,6rem);margin-top:clamp(2.5rem,5vw,5rem)}
-.offer-pic{position:sticky;top:max(12vh,calc(50vh - 20vw));align-self:start;aspect-ratio:1}
-.offer-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transform:translateY(5%) scale(.96);transition:opacity .25s,transform .25s}
-.offer-pic img.on{opacity:1;transform:none;transition:opacity .45s .12s,transform .8s .12s var(--out)}
-.offer-list a{display:block;text-decoration:none;padding:clamp(1.4rem,2.6vw,2.6rem) 0;border-top:1px solid var(--line)}
-.offer-list li:last-child a{border-bottom:1px solid var(--line)}
-.offer-list h3{font-size:clamp(1.6rem,3vw,3rem);line-height:1.12;letter-spacing:-.034em;font-weight:800;color:var(--ink-3);transition:color .3s,transform .6s var(--out)}
-.offer-list p{max-width:34em;margin-top:.7rem;color:var(--ink-2)}
-.more{display:inline-block;margin-top:.9rem;font-weight:700;color:var(--blue);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.25em}
-.offer-list a:is(:hover,:focus-visible,.on) h3{color:var(--blue)}.offer-list a:hover h3{transform:translateX(.35em)}
-.offer-list img{display:none}
-.offer-pic img,.offer-list img,.svc-pic img,.open-pic>img{filter:drop-shadow(0 .5rem .9rem rgba(26,37,64,.14))}
+/* Bento: wysoki kafel SEO, szeroki niebieski „Strony internetowe”, dwa mniejsze i dwa szerokie. Grafiki zawsze w całości */
+.bento{--in:clamp(1.5rem,2.3vw,2.75rem);display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(.75rem,1.4vw,1.5rem);margin-top:clamp(2.5rem,4.5vw,4.5rem)}
+.bento li{grid-column:span 2;display:grid}.bento .b-seo{grid-row:span 2}.bento .b-strony{grid-column:span 4}.bento :is(.b-opieka,.b-analityka){grid-column:span 3}
+.bento a{display:flex;flex-direction:column;gap:clamp(1.5rem,2.2vw,2.5rem);padding:var(--in);border-radius:var(--r-l);background:var(--mist);text-decoration:none;transition:background .3s}
+.bento h3{font-size:clamp(1.5rem,2.05vw,2.3rem);line-height:1.12;letter-spacing:-.034em;font-weight:800}
+.bento p{margin-top:.7rem;color:var(--ink-2);max-width:34em}
+.bento img{width:auto;max-width:100%;height:auto;margin:auto;transition:transform .8s var(--out)}
+.bento .b-seo img{max-height:36rem}.bento :is(.b-design,.b-responsywnosc) img{max-height:17rem;margin-bottom:0}
+.bento :is(.b-strony,.b-opieka,.b-analityka) a{display:grid;grid-template-columns:1fr 1fr;align-items:center}.bento .b-strony a{grid-template-columns:5fr 6fr;background:var(--blue);color:#fff}
+.bento :is(.b-opieka,.b-analityka) img{max-height:20rem}
+.bento .b-strony h3{font-size:clamp(1.7rem,3.1vw,3.4rem);line-height:1.06}.bento .b-strony :is(p,.more){color:#fff}
+.bento a:hover{background:#E4ECFF}.bento .b-strony a:hover{background:var(--blue-deep)}.bento a:hover img{transform:translateY(-.4rem) scale(1.025)}
+/* „Zobacz szczegóły” jak na obecnej stronie: tekst i kółko ze strzałką. Reaguje cały kafel: kółko się wypełnia,
+   strzałka wylatuje w prawo, a druga wlatuje z lewej */
+.more{display:inline-flex;align-items:center;gap:.6rem;margin-top:1.1rem;font-weight:700;color:var(--blue)}
+.more i{position:relative;flex:none;width:1.9rem;height:1.9rem;border-radius:50%;overflow:hidden;background:rgb(37 99 235/.12);transition:background .25s ease,color .25s ease,transform .45s var(--out)}
+.more svg{position:absolute;inset:0;width:.95rem;height:.95rem;margin:auto;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;transition:transform .45s var(--out)}
+.more svg:first-child{transform:translateX(-1.7rem)}
+.bento a:is(:hover,:focus-visible,:active) .more i{background:var(--blue);color:#fff;transform:translateX(.25rem)}
+.bento a:is(:hover,:focus-visible,:active) .more svg{transform:translateX(1.7rem)}.bento a:is(:hover,:focus-visible,:active) .more svg:first-child{transform:none}
+.bento .b-strony .more i{background:rgb(255 255 255/.2)}.bento .b-strony a:is(:hover,:focus-visible,:active) .more i{background:#fff;color:var(--blue)}
+.bento img,.svc-pic img,.open-pic>img{filter:drop-shadow(0 .5rem .9rem rgba(26,37,64,.14))}
 
 /* O mnie */
 .me{background:var(--mist);overflow:clip}
@@ -250,8 +260,9 @@ p{text-wrap:pretty}
   .steps>.wrap{grid-template-columns:1fr}.pw-col{display:none}.steps ol>li{min-height:0;grid-template-columns:3.2rem 1fr;padding-block:2.6rem}.pw-in{display:block;grid-column:1/-1;margin:3.6rem 0 .6rem}.pw-in[data-s="5"]{margin:5rem 0 10%}.pw-in[data-s="5"] .win{width:44%;left:28%}.pw-in[data-s="5"] .bar{font-size:.8rem;padding-inline:.7em}.pw-in[data-s="5"] .bar em{display:none}
   .open-pic>img{position:static;transform:none;width:min(92%,44rem);margin:2.5rem auto 1rem}.open-pic{display:flex;flex-direction:column-reverse}.open-pic .head{min-height:0;padding-bottom:0;width:100%}.svc .wrap,.svc:nth-of-type(even) .wrap{grid-template-columns:1fr}.svc:nth-of-type(even) .svc-pic{order:0}.svc-pic{aspect-ratio:auto}.svc-pic img{width:auto;max-width:100%;height:auto;max-height:min(26rem,92vw);margin-inline:auto;display:block}
   .faq .wrap,.ct{grid-template-columns:1fr}
-  .offer-grid{grid-template-columns:1fr}.offer-pic{display:none}
-  .offer-list img{display:block;width:auto;max-width:100%;height:auto;max-height:min(24rem,88vw);margin:1.75rem auto .5rem}.offer-list a h3,.offer-list a.on h3{color:var(--ink)}
+  /* tablet: trzy równe pary, w każdej tekst nad grafiką */
+  .bento{grid-template-columns:1fr 1fr}.bento li:nth-child(n){grid-column:auto;grid-row:auto}.bento li:nth-child(n) a{display:flex}.bento li:nth-child(n) img{max-height:19rem;margin:auto auto 0}
+  .bento :is(.b-strony,li) h3{font-size:clamp(1.5rem,3.4vw,2.1rem)}
 }
 @media (max-width:1023.98px) and (orientation:portrait){
   .hero .wrap{min-height:0;flex-direction:column;align-items:stretch}.hero-txt{width:auto;padding-block:2rem 0}
@@ -263,6 +274,7 @@ p{text-wrap:pretty}
   .top .wrap{height:4.5rem}.top .btn{display:none}
   .hero .hand{margin-inline:calc(var(--pad)*-1)}
   .why-row,.cards-g,.appr .wrap{grid-template-columns:1fr}.appr img{aspect-ratio:4/3;object-fit:cover}
+  .bento{grid-template-columns:1fr}.bento .b-strony{order:-1}.bento li:nth-child(n) img{max-height:min(17rem,72vw)}.bento :is(.b-strony,li) h3{font-size:1.6rem}
   .logo{font-size:1.1rem}.me-head h1{font-size:clamp(1.75rem,8.5vw,4rem)}
   .proj{height:auto;position:static;padding-bottom:1.25rem}.proj:not(:last-child){margin-bottom:0}.proj figure{background:none;overflow:visible;border-radius:0}.proj img{aspect-ratio:4/3;height:auto;border-radius:var(--r-l)}
   .proj figcaption{position:static;background:none;color:var(--ink);padding:1rem 0 1.6rem}
