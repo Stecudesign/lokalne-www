@@ -1,0 +1,12 @@
+{
+ "model": "kling-3.0/video",
+ "mode": "pro",
+ "duration": 4,
+ "sound": false,
+ "credits": 80.8,
+ "creditsWithRetries": 242.4,
+ "firstFrame": "widok od tyłu z pierwszej próby",
+ "lastFrame": "img/omniegaming.png (bez znaczków generatora)",
+ "obrobka": "klatki 6-96, góra 1700/2048 kadru, ostatnie 7 klatek przechodzi w zdjęcie; 1440x1196 i 960x796, H.264, 24 kl./s",
+ "prompt": "One continuous shot, locked-off tripod camera, absolutely no camera movement, no zoom, no cuts. Dark photo studio with a plain near-black background. A man in a black sweatshirt, black joggers and white sneakers sits in a black gaming swivel chair with glowing blue LED edge piping. In the first frame we see only the tall back of the chair and the top of his head.\n\nAction: the swivel chair smoothly and steadily rotates in place around its own vertical centre column and brings the man round to face the camera, ending exactly on the last frame. The front of the chair swings from the far side through the LEFT side of the frame towards the camera: first the back of the chair, then his left-facing profile, then a three-quarter view, then he faces us. He stays seated and relaxed; body and hands turn together with the chair as one unit, hands resting on his thighs, feet gliding just above the floor with the chair. The rotation starts immediately and has a constant calm speed.\n\nEYES, most important: from the very first moment his face comes into view, his eyes are wide open and already locked on the camera lens, and they stay wide open and locked on the lens until the end, like a confident person who has been waiting for us. Upper eyelids raised, dark irises, pupils and small light reflections clearly visible in every single frame, in the profile as well as in the three-quarter view. The same steady, open, friendly stare the whole time. Head upright, chin level, calm faint smile.\n\nThe five-star base and casters stay in the same spot on the floor; the chair does not roll, slide, grow or shrink. No logo, no lettering. Same lighting throughout: soft key light, blue rim glow, the background stays evenly near-black. Photorealistic, natural motion, consistent identity, anatomy, clothes, shoes and chair."
+}

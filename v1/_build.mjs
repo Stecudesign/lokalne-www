@@ -82,6 +82,8 @@ const pw=[
 const pwin=n=>`<div class="win" aria-hidden="true"><p class="bar">${lock}<span class="url" data-a="nowa strona" data-b="twojafirma.pl">${n===0||n>4?'twojafirma.pl':'nowa strona'}</span><em>projekt pokazowy</em></p>${n?pw[Math.min(n,4)-1]:pw.join('')}</div>`;
 /* kroki: [nagłówek, opis, stan okna 1-6, lista, czas] */
 const stepList=(head,steps)=>`<section class="steps"><div class="wrap"><h2 class="steps-h">${head}</h2><ol>${steps.map(([h,p,s,l,t],i)=>`<li data-s="${s}"><span class="n" aria-hidden="true">${i+1}</span><div><h3>${h}</h3><p class="lead">${p}</p>${l?`<ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${t?`<span class="t">${t}</span>`:''}</div><div class="pw pw-in" data-s="${s}">${pwin(s)}</div></li>`).join('')}</ol><div class="pw-col"><div class="pw pw-big" data-s="6">${pwin(0)}</div></div></div></section>`;
+/* droga na stronie głównej: numery połączone linią, która rysuje się przy wejściu na ekran */
+const pathList=(head,steps)=>`<section class="path" id="proces"><div class="wrap"><h2>${head}</h2><ol>${steps.map(([h,p],i)=>`<li><span class="no" aria-hidden="true">0${i+1}</span><h3>${h}</h3><p>${p}</p></li>`).join('')}</ol></div></section>`;
 const list=items=>`<ul class="traits-l">${items.map(([h,p])=>`<li><h3>${h}</h3><p>${p}</p></li>`).join('')}</ul>`;
 
 /* ===== Strona główna ===== */
@@ -97,12 +99,12 @@ page('index.html','Strony WWW dla lokalnych firm | lokalnewww.pl','Tworzę profe
 <section class="work" id="realizacje"><div class="wrap work-head"><h2>Projekty, które pokazują mój styl pracy</h2></div>
 ${projects.map(p=>`<article class="proj"><figure>${projImg(p,'96vw')}<figcaption><h3>${p[1]}</h3></figcaption></figure></article>`).join('\n')}</section>
 <section class="traits" id="wyrozniam-sie"><div class="wrap"><h2>Bezpośrednia współpraca, lepszy efekt</h2><p class="lead">Pracujesz ze mną, więc szybciej podejmujemy decyzje i łatwiej dopracowujemy szczegóły.</p>${list([['Szybka realizacja','Pierwszą wersję strony zobaczysz bardzo szybko. Działam sprawnie, bo Twój czas jest cenny.'],['Wiesz, kto pracuje nad Twoją stroną','Nie trafiasz do anonimowego zespołu ani działu obsługi. Rozmawiasz ze mną na każdym etapie: od pierwszej rozmowy po publikację strony.'],['Znam lokalny rynek','Specjalizuję się w małych firmach. Rozumiem potrzeby lokalnego biznesu.'],['Konkretny efekt, nie tylko wygląd','Strona ma nie tylko dobrze wyglądać, ale też pomagać klientom zrozumieć ofertę, zaufać Twojej firmie i łatwiej się z Tobą skontaktować.']])}</div></section>
-<section class="me" id="o-mnie"><div class="wrap"><div class="me-pic"><img src="img/pawel-portret-1100.webp" srcset="img/pawel-portret-700.webp 700w, img/pawel-portret-1100.webp 1100w" sizes="(max-width:767px) 92vw, 46vw" width="1100" height="1339" alt="Paweł - freelancer tworzący strony internetowe dla lokalnych firm, w bluzie lokalnewww.pl z iPadem w ręku" loading="lazy"></div><div class="me-txt"><h2>Tworzę strony, które sprzedają za Ciebie.</h2><p class="lead">Jestem Paweł - mam ponad 20 lat doświadczenia w tworzeniu stron internetowych. Pomagam lokalnym firmom skutecznie zaistnieć w sieci. Osobiście zajmuję się każdym etapem realizacji Twojej strony.</p><a class="btn" href="kontakt.html">Porozmawiajmy</a></div></div></section>
-${stepList('Prosta droga od pomysłu do gotowej strony',[
-['Bezpłatna konsultacja','Rozmawiamy o Twoim biznesie, celach i potrzebach. Bez zobowiązań.',1],
-['Projekt i wycena','Przygotowuję projekt dopasowany do Twojej branży i budżetu.',3],
-['Realizacja','Tworzę stronę szybko i terminowo. Na bieżąco informuję o postępach.',4],
-['Wdrożenie i wsparcie','Publikuję stronę i uczę, jak z niej korzystać. Zapewniam wsparcie po wdrożeniu.',5]])}
+<section class="me" id="o-mnie"><div class="me-pic" data-turn="media/obrot"><img src="img/pawel-fotel-1400.webp" srcset="img/pawel-fotel-900.webp 900w, img/pawel-fotel-1400.webp 1400w, img/pawel-fotel-2048.webp 2048w" sizes="(max-width:1023px) 140vw, 100vw" width="2048" height="1700" alt="Paweł - freelancer tworzący strony internetowe dla lokalnych firm, w fotelu gamingowym z niebieskim podświetleniem" loading="lazy"></div><div class="wrap"><div class="me-txt"><h2>Tworzę strony, które <span>sprzedają za Ciebie.<a class="me-go" href="kontakt.html" aria-hidden="true" tabindex="-1">${arrow}</a></span></h2><p class="lead">Jestem Paweł - mam ponad 20 lat doświadczenia w tworzeniu stron internetowych. Pomagam lokalnym firmom skutecznie zaistnieć w sieci. Osobiście zajmuję się każdym etapem realizacji Twojej strony.</p><a class="btn" href="kontakt.html">Porozmawiajmy</a></div></div></section>
+${pathList('Prosta droga od pomysłu do gotowej strony',[
+['Bezpłatna konsultacja','Rozmawiamy o Twoim biznesie, celach i potrzebach. Bez zobowiązań.'],
+['Projekt i wycena','Przygotowuję projekt dopasowany do Twojej branży i budżetu.'],
+['Realizacja','Tworzę stronę szybko i terminowo. Na bieżąco informuję o postępach.'],
+['Wdrożenie i wsparcie','Publikuję stronę i uczę, jak z niej korzystać. Zapewniam wsparcie po wdrożeniu.']])}
 ${talk('Porozmawiajmy o przyszłości Twojej firmy w internecie.','Bezpłatna konsultacja')}`);
 
 /* ===== Oferta ===== */

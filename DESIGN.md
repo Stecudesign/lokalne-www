@@ -101,7 +101,7 @@ Source of truth: `v1/style.css` and `v1/js/main.js` are edited by hand. The five
 
 **Creative North Star: "In Your Customer's Hand"**
 
-The first thing a visitor sees is what they would be buying: a website, held in a hand, being scrolled by a thumb. The page on the phone is a real concept site and it moves with the finger. Further down, a second site is built beside the process steps. The work is the ornament; everything around it stays plain.
+The first thing a visitor sees is what they would be buying: a website, held in a hand, being scrolled by a thumb. The page on the phone is a real concept site and it moves with the finger. On the process page a second site is built beside the steps. The work is the ornament; everything around it stays plain.
 
 The surroundings are white and pale blue, with near-black text in a large, heavy Manrope set tight. Blue carries the brand, yellow is the thing to press, navy closes the page. Services are shown as navy device illustrations; concept projects are full photographic scenes. Space and thin lines separate content before boxes do.
 
@@ -174,7 +174,11 @@ The buttons are those of the root site, on the owner's request.
 
 ### Browser Window
 - A white address bar above a white window; "projekt pokazowy" stands on the right. The states are sketch, grey layout, colour and type, finished with photographs, phone.
-- It stays beside the steps on the home page (4 steps) and on Proces (6 steps) and changes with them; `data-s` on each step names the state. On small screens each step carries its own window.
+- It stays beside the six steps on Proces and changes with them; `data-s` on each step names the state. On small screens each step carries its own window.
+
+### Path (home page)
+- Four numbered circles (2px blue outline, blue numerals) joined by a 2px line; the last one is yellow with ink text, the one place where yellow marks the goal instead of a button. The line draws itself once from step to step when the section enters the screen, and each circle pops in with its text as the line reaches it. The last circle pulses twice, then everything rests.
+- Two by two on portrait tablets; on phones a vertical line on the left. Without JavaScript or with reduced motion it stands complete.
 
 ### Navigation
 - Opaque bar in the page colour; a blue 3px line grows under links and stays under the current page. It slides away on scroll down and returns on scroll up or focus, except over the project frames, where it stays hidden so that it does not cover them. Below 1024px two strokes open a full-screen menu; Escape closes it.
@@ -198,7 +202,7 @@ The buttons are those of the root site, on the owner's request.
 
 ### Imagery
 - **Service illustrations (home page and Oferta, one shared set, `img/oferta-*.webp`):** glossy soft-3D devices with slate-blue frames, turned slightly to show their depth; navy screens with raised cards in blue, yellow, white and slate; three white badges with one icon each floating around the edges. No words and no brand logos. The opening picture of Oferta, `img/oferta-gora.webp`, groups a laptop, a tablet and a phone with four badges. Transparent, no panel behind them.
-- **Owner:** a cut-out portrait standing on the lower edge of a Mist or blue section.
+- **Owner:** on "O mnie" a cut-out portrait standing on the lower edge of the blue section. On the home page a full-width dark photograph (near-black #0B0C0F, gaming chair with a blue light line), as on the root site: white text on the empty left side, a white arrow circle after the headline; below 1024px the text stands under the photograph. This is the only near-black section. When the section enters the screen a silent film plays once: the chair turns from its back to the visitor in under four seconds and dissolves into the same photograph. Text stays clear of the chair. With reduced motion, data saving, a slow connection or no JavaScript only the photograph is shown.
 - Each generated file keeps its provenance (`.webp.json`, `.mp4.json`) beside it.
 
 ### Motion

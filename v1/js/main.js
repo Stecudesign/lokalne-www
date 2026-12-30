@@ -36,6 +36,41 @@
     sync(); addEventListener('scroll', sync, { passive: true }); addEventListener('resize', sync);
   }
 
+  /* droga na stronie głównej: krok pojawia się, gdy linia do niego dojdzie */
+  if (live) {
+    let next = 0; const way = $$('.path li');
+    const seen = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting && e.boundingClientRect.top > 0) return;
+      seen.unobserve(e.target); const t = Math.max(performance.now(), next); next = t + 500;
+      setTimeout(() => { e.target.classList.remove('wait'); e.target.classList.add('go'); }, t - performance.now());
+    }), { rootMargin: '0px 0px -18% 0px' });
+    way.forEach(li => { li.classList.add('wait'); seen.observe(li); });
+  }
+
+  /* fotel: obrót od tyłu do przodu, raz, gdy sekcja wjedzie na ekran. Film kończy się dokładnie na zdjęciu, które pod nim leży.
+     Jeśli nie zdąży się wczytać, zanim sekcja będzie widoczna, zostaje samo zdjęcie. */
+  const turn = $('[data-turn]');
+  if (turn && live && !(navigator.connection && navigator.connection.saveData)) {
+    let ready = false, visible = false;
+    const film = Object.assign(document.createElement('video'), { muted: true, playsInline: true, preload: 'auto', tabIndex: -1 });
+    film.setAttribute('aria-hidden', 'true');
+    const drop = () => { look.disconnect(); near.disconnect(); film.classList.add('off'); setTimeout(() => film.remove(), 400); };
+    const near = new IntersectionObserver(async ([e]) => {
+      if (!e.isIntersecting) return; near.disconnect();
+      film.src = turn.dataset.turn + (matchMedia('(max-width:1023px)').matches ? '-m' : '') + '.mp4'; turn.append(film);
+      try { await film.play(); film.pause(); film.currentTime = 0; } catch { return drop(); } // np. tryb oszczędzania energii
+      if (visible) return drop();
+      ready = true; film.classList.add('on');
+    }, { rootMargin: '250% 0px' });
+    const look = new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      if (!ready || e.intersectionRatio < .55) return;
+      look.disconnect(); film.addEventListener('ended', drop, { once: true });
+      film.play().catch(drop); setTimeout(drop, 9000);
+    }, { threshold: [0, .55] });
+    near.observe(turn); look.observe(turn);
+  }
+
   /* formularz przygotowuje wiadomość w programie pocztowym, niczego nie wysyła sam */
   $$('[data-form]').forEach((f, n) => {
     const msg = { imie: 'Wpisz swoje imię.', email: 'Sprawdź adres e-mail. Powinien wyglądać jak nazwa@firma.pl.', wiadomosc: 'Napisz kilka słów o swoim projekcie.' };
