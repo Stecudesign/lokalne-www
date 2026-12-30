@@ -71,6 +71,17 @@
     near.observe(turn); look.observe(turn);
   }
 
+  /* usługi: zawsze otwarty dokładnie jeden punkt, otwartego nie da się zamknąć */
+  $$('.acc').forEach(acc => {
+    const all = $$('details', acc), mark = () => all.forEach(d => d.open ? d.firstElementChild.setAttribute('aria-disabled', 'true') : d.firstElementChild.removeAttribute('aria-disabled'));
+    acc.addEventListener('click', e => {
+      const s = e.target.closest('summary'); if (!s) return;
+      if (s.parentElement.open) return e.preventDefault();
+      all.forEach(d => { if (d !== s.parentElement) d.open = false; }); /* dla przeglądarek bez grupowania przez name */
+    });
+    all.forEach(d => d.addEventListener('toggle', mark)); mark();
+  });
+
   /* formularz przygotowuje wiadomość w programie pocztowym, niczego nie wysyła sam */
   $$('[data-form]').forEach((f, n) => {
     const msg = { imie: 'Wpisz swoje imię.', email: 'Sprawdź adres e-mail. Powinien wyglądać jak nazwa@firma.pl.', wiadomosc: 'Napisz kilka słów o swoim projekcie.' };

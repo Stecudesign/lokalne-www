@@ -121,7 +121,7 @@ Motion is an enhancement. The class `html.live` switches on scroll effects and t
 ### Named Rules
 **The Yellow Is For Pressing Rule.** Yellow fills buttons and always carries ink text. Yellow text on white is unreadable (about 1.5:1) and is never used.
 
-**The Guest Palette Rule.** The sample flower shop "Mak" (poppy red, slate, sage) and the swimming school on the phone have their own colours. They live inside their screens and never leave them.
+**The Guest Palette Rule.** The swimming school Emerge Swim (deep navy `#001629`, cyan `#11EDFF`), shown in the Proces window and on the phone, has its own colours. They live inside its screens and never leave them.
 
 ## Typography
 
@@ -136,13 +136,13 @@ Motion is an enhancement. The class `html.live` switches on scroll effects and t
 ### Named Rules
 **The Original Words Rule.** Copy comes from the root site. Change it there first, or on the owner's request.
 
-**The Guest Serif Rule.** Young Serif belongs to the sample site "Mak" alone.
+**The Guest Type Rule.** "Pokaz" (Plus Jakarta Sans) and "Pokaz Mono" (JetBrains Mono) belong to the sample site Emerge Swim alone.
 
 **The Polish Line Rule.** Single-letter words get a non-breaking space (the build script does it); headings use balanced wrapping and paragraphs pretty wrapping.
 
 ## Layout
 
-One container up to 1920px wide with fluid side padding (`pad`); `section` space above and below major sections. At 2200px and wider the root size rises to 118%. Desktop sections use uneven two-column grids; service sections alternate the picture side.
+One container up to 1920px wide with fluid side padding (`pad`); `section` space above and below major sections. At 2200px and wider the root size rises to 118%. Desktop sections use uneven two-column grids; service sections alternate the picture side, starting with text on the left and the picture on the right, and alternate Mist and Ground backgrounds, starting with Mist (hairlines on Mist darken to `#C5D0E6`). Service details are an accordion (`.acc`) with exactly one item open at all times: the open title turns blue and loses its plus, because it cannot be closed.
 
 The home opening fills the screen below the header: text on the left, the hand on the right, anchored below the lower edge so that the cut of the forearm is hidden. On phones and portrait tablets the hand stands under the buttons at full width. Below 1024px grids become one column and the menu becomes a full-screen list.
 
@@ -201,7 +201,8 @@ The buttons are those of the root site, on the owner's request.
 - It prepares a message in the visitor's mail program and says so. It must not claim that anything was sent.
 
 ### Imagery
-- **Service illustrations (home page and Oferta, one shared set, `img/oferta-*.webp`):** glossy soft-3D devices with slate-blue frames, turned slightly to show their depth; navy screens with raised cards in blue, yellow, white and slate; three white badges with one icon each floating around the edges. No words and no brand logos. The opening picture of Oferta, `img/oferta-gora.webp`, groups a laptop, a tablet and a phone with four badges. Transparent, no panel behind them.
+- **Service illustrations (home page and Oferta, one shared set, `img/oferta-*.webp`):** glossy soft-3D devices with slate-blue frames, turned slightly to show their depth; navy screens with raised cards in blue, yellow, white and slate; three white badges with one icon each floating around the edges. No words and no brand logos. Transparent, no panel behind them.
+- **Opening picture of Oferta (`img/oferta-laptop*.webp`):** a photograph, not an illustration: an open laptop seen straight on from slightly below, so the pale underside shows, held at its right corner by one hand that enters from the right in a black sleeve. The screen shows the BMW workshop concept site. Pure white ground, no shadow or panel; the sleeve always runs off the right edge of the window.
 - **Owner:** on "O mnie" a cut-out portrait standing on the lower edge of the blue section. On the home page a full-width dark photograph (near-black #0B0C0F, gaming chair with a blue light line), as on the root site: white text on the empty left side, a white arrow circle after the headline; below 1024px the text stands under the photograph. This is the only near-black section. When the section enters the screen a silent film plays once: the chair turns from its back to the visitor in under four seconds and dissolves into the same photograph. Text stays clear of the chair. With reduced motion, data saving, a slow connection or no JavaScript only the photograph is shown.
 - Each generated file keeps its provenance (`.webp.json`, `.mp4.json`) beside it.
 
@@ -220,7 +221,7 @@ The buttons are those of the root site, on the owner's request.
 ### Don't:
 - **Don't** use yellow for text on light backgrounds.
 - **Don't** add small uppercase labels above headings.
-- **Don't** use Young Serif or a sample site's colours outside its screen.
+- **Don't** use the sample site's typefaces or colours outside its screen.
 - **Don't** replace the live sample site with screenshots, or give it fixed pixel sizes.
 - **Don't** give the window shadow to buttons, lists or forms; buttons have their own light one.
 - **Don't** present concept projects as clients, or attach results to them.
