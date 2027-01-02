@@ -150,11 +150,11 @@ The home opening fills the screen below the header: text on the left, the hand o
 
 ## Elevation & Depth
 
-The page is flat. One soft two-layer shadow belongs to the browser window and its address bar. Buttons, as on the root site, have a light neutral shadow: the secondary and the header button at rest, every button on hover. Lists, forms and photographs carry none.
+The page is flat. One soft two-layer shadow belongs to the windows and pictures of the process steps. Buttons, as on the root site, have a light neutral shadow: the secondary and the header button at rest, every button on hover. Lists, forms and photographs carry none.
 
 ## Shapes
 
-Buttons are full pills and the pause control is a circle. 6px corners on fields, panels, windows and photographs. The window grows to about 26px corners when it becomes a phone. Separators are 1px; accent strokes under menu items and above the three reasons are 3px. Icons are few and drawn as SVG.
+Buttons are full pills and the pause control is a circle. 6px corners on fields, panels, windows and photographs. The sample page on the phone (step 05) and the page in step 06 have square corners, on the owner's request. Separators are 1px; accent strokes under menu items and above the three reasons are 3px. Icons are few and drawn as SVG.
 
 ## Components
 
@@ -173,8 +173,17 @@ The buttons are those of the root site, on the owner's request.
 - **Changing the page on the phone:** replace the screenshot (any height, 390 logical px wide). A new film needs new corners and a new scroll curve.
 
 ### Browser Window
-- A white address bar above a white window; "projekt pokazowy" stands on the right. The states are sketch, grey layout, colour and type, finished with photographs, phone.
-- It stays beside the six steps on Proces and changes with them; `data-s` on each step names the state. On small screens each step carries its own window.
+- Steps 01 (conversation), 05 (tests and launch) and 06 (care) on Proces play a short HTML/CSS scene. No address bars, labels or buttons, on the owner's request.
+- Each scene runs once, when its row enters the screen, and stays under 5 seconds, because there is no pause button (WCAG 2.2.2). Without JS or with reduced motion the final state shows at once.
+
+### Process rows (Proces page)
+- As on the root site, on the owner's request: six rows on Mist separated by hairlines: large numeral 01 to 06 (Blue at 34%, decorative), text with a checked list and a white time pill, window. Tablet: numeral column, window under the text. Phone: window first, then numeral and text.
+- Step 01 plays a short HTML/CSS conversation modelled on a file from the owner: question, typing dots, the client's answer, then a card "Pierwsze ustalenia" that a cursor ticks off. It runs once (under 5 seconds) when the window enters the screen. On the owner's request it has no address bar: no label, no replay button; the window lines up with the top of the text. The designer's avatar is the logo pin on a white circle with a thin Ink outline, as the owner asked. The client is the same swimming school as in steps 04 to 06. Without JS or with reduced motion the finished conversation stands still.
+- Step 02 shows a photograph, `img/plan*.webp`, chosen by the owner: a hand drawing a site map, with notes for search, place, customer and numbers. Same 16:10 size, corners and shadow as the windows, the only photograph with a shadow; no address bar.
+- Step 03 shows `img/makieta*.webp`, a flat annotated wireframe asked for by the owner: white sheet on cool grey, grey blocks, navy heading bars, one blue button, and four large Polish labels with thin arrows (Nagłówek, Oferta, Zdjęcie, Opinie). Same frame as step 02.
+- Step 04 shows `img/kod*.webp`, asked for by the owner: one monitor whose screen passes from grey wireframe through a slanted navy code band into the finished Emerge Swim page, with the same page on a tablet and a phone. No "projekt pokazowy" label, on the owner's request.
+- Step 05 plays an HTML/CSS launch modelled on a file from the owner: the sample page narrows from computer to tablet to phone, a card "Testy strony" ticks four checks up to 100%, a cursor presses "Opublikuj stronę", then a note says "Strona jest już online!". It runs once and must stay under 5 seconds, because on the owner's request it has no address bar and so no pause button (WCAG 2.2.2). All sizes are in `cqw` of the window. Success is Blue, not green. No "projekt pokazowy" label here, also on request. Without JS or with reduced motion only the last frame shows.
+- Step 06 follows a screenshot from the owner: the sample page under a white strip with its name and a green shield "Stała opieka" (the only green on the site), and a white card "Ostatnie zmiany" that overlaps its lower right corner. Three entries arrive from the oldest to the newest. Names and dates are an example. All sizes are in `cqw`; the card must not cover the buttons of the page.
 
 ### Path (home page)
 - Four numbered circles (2px blue outline, blue numerals) joined by a 2px line; the last one is yellow with ink text, the one place where yellow marks the goal instead of a button. The line draws itself once from step to step when the section enters the screen, and each circle pops in with its text as the line reaches it. The last circle pulses twice, then everything rests.
@@ -213,7 +222,7 @@ The buttons are those of the root site, on the owner's request.
 
 ### Do:
 - **Do** put ink text on yellow and white text on blue.
-- **Do** keep the "projekt pokazowy" label with the sample site.
+- **Do** treat Emerge Swim as an example: never add results, opinions or a live link to it. The "projekt pokazowy" label was removed from the steps on the owner's request.
 - **Do** build every section complete and readable without `html.live`, then add motion.
 - **Do** keep a pause control on anything that moves by itself for longer than five seconds.
 - **Do** separate items with 1px lines and space before reaching for a container; the services bento is the exception, on the owner's request.

@@ -28,13 +28,11 @@
   }), { rootMargin: '120% 0px' });
   $$('[data-mask]').forEach(e => early.observe(e));
 
-  /* proces: okno po prawej pokazuje stan strony na danym kroku */
-  const pw = $('.pw-big'), stepEls = $$('.steps ol > li');
-  if (pw) {
-    const u = $('.url', pw); let was = 0;
-    const sync = () => { const m = innerHeight * .5; let n = 1; stepEls.forEach(li => { if (li.getBoundingClientRect().top < m) n = +li.dataset.s; }); if (n !== was) { was = n; pw.dataset.s = n; u.textContent = n > 4 ? u.dataset.b : u.dataset.a; } };
-    sync(); addEventListener('scroll', sync, { passive: true }); addEventListener('resize', sync);
-  }
+  /* proces, kroki 01, 05 i 06: pokaz rusza raz, gdy okno wjedzie na ekran */
+  if (live) $$('.pw').forEach(el => {
+    const seen = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { seen.disconnect(); el.classList.add('on'); } }, { threshold: .55 });
+    seen.observe(el);
+  });
 
   /* droga na stronie głównej: krok pojawia się, gdy linia do niego dojdzie */
   if (live) {
@@ -186,7 +184,6 @@
   });
 
   /* cyfry w procesie nabierają koloru */
-  stepEls.forEach(li => gsap.fromTo($('.n', li), { '--on': 0 }, { '--on': 1, ease: 'none', scrollTrigger: { trigger: li, start: 'top 80%', end: 'top 40%', scrub: true } }));
 
   /* wypowiedź: słowa dochodzą do pełnego kontrastu */
   $$('[data-words]').forEach(p => {
