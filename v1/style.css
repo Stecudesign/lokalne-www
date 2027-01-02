@@ -177,7 +177,7 @@ p{text-wrap:pretty}
 .talk{background:var(--blue);color:#fff;padding-block:var(--gap)}
 .talk h2{font-size:clamp(2.3rem,5.6vw,6rem);line-height:1.04;letter-spacing:-.042em;max-width:13em}
 .talk .btn{margin-top:clamp(2rem,3.5vw,3.5rem)}
-.talk :focus-visible,.foot :focus-visible,.me :focus-visible,.me-head :focus-visible{outline-color:#fff}
+.talk :focus-visible,.foot :focus-visible,.me :focus-visible{outline-color:#fff}
 .foot{background:var(--navy);color:#CBD5E1}.foot .wrap{display:grid;grid-template-columns:5fr 3fr 4fr;gap:2.5rem;padding-block:4rem 2rem}
 .foot .logo{color:#fff}.foot nav{display:grid;align-content:start}.foot nav a{text-decoration:none;padding:.45rem 0;justify-self:start}.foot nav a:hover{color:#fff;text-decoration:underline;text-decoration-color:var(--yellow)}
 .foot p{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.4rem 2rem;border-top:1px solid #3A4868;padding-top:1.6rem;font-size:.95rem}
@@ -313,10 +313,8 @@ p{text-wrap:pretty}
 .live .c-tick{animation:c-tick .4s .35s ease-out both var(--p)}.live .c-log{animation:l-up .6s .5s var(--out) both var(--p)}.live .c-row>*{animation:c-row .45s var(--at) var(--out) both var(--p)}
 .c-row:nth-child(4){--at:1.05s}.c-row:nth-child(3){--at:1.5s}.c-row:nth-child(2){--at:1.95s}
 @keyframes c-tick{from{stroke-dashoffset:14}}@keyframes c-row{from{opacity:0;transform:translateY(.5em)}}
-.me-head{background:var(--blue);color:#fff;overflow:clip}
-.me-head .wrap{display:grid;grid-template-columns:7fr 5fr;gap:2rem 3rem;align-items:end}
-.me-head .head{align-self:center}.me-head h1{font-size:clamp(2.4rem,5.1vw,4.6rem)}.me-head .lead{color:#fff}.me-head img{width:100%;max-width:38rem;margin-left:auto}
-.me-head strong{font-weight:700;text-decoration:underline;text-decoration-color:var(--yellow);text-decoration-thickness:3px;text-underline-offset:.22em}
+/* hero „O mnie”: zdjęcie na całą szerokość, biały tekst na ciemnej zieleni po lewej */
+.ban-head.head{padding-bottom:clamp(2.25rem,3.6vw,3.75rem)}.ban-head strong{color:var(--ink);font-weight:700}
 .say{padding-block:var(--gap)}.say p{font:700 clamp(1.6rem,3.4vw,3.4rem)/1.22 var(--display);letter-spacing:-.034em;max-width:22em}.say strong{font-weight:800;color:var(--blue)}
 .say .w{opacity:var(--o,1)}
 .traits{padding-block:var(--gap)}.traits h2{max-width:14em}
@@ -371,16 +369,15 @@ p{text-wrap:pretty}
   .hero .hand{margin-inline:calc(var(--pad)*-1)}
   .why-row,.cards-g,.appr .wrap{grid-template-columns:1fr}.appr img{aspect-ratio:4/3;object-fit:cover}
   .bento{grid-template-columns:1fr}.bento .b-strony{order:-1}.bento li:nth-child(n) img{max-height:min(17rem,72vw)}.bento :is(.b-strony,li) h3{font-size:1.6rem}
-  .logo{font-size:1.1rem}.me-head h1{font-size:clamp(1.75rem,8.5vw,4rem)}
+  .logo{font-size:1.1rem}.ban-head h1{font-size:9vw}
   .proj{height:auto;position:static;padding-bottom:1.25rem}.proj:not(:last-child){margin-bottom:0}.proj figure{background:none;overflow:visible;border-radius:0}.proj img{aspect-ratio:4/3;height:auto;border-radius:var(--r-l)}
   .proj figcaption{position:static;background:none;color:var(--ink);padding:1rem 0 1.6rem}
-  .me-head .wrap,.traits-l{grid-template-columns:1fr}
-  .me-head .head{padding-bottom:0}.me-head img{margin-inline:auto;max-width:24rem}
+  .traits-l{grid-template-columns:1fr}
   .path ol{grid-template-columns:1fr;row-gap:0}.path li{--no:3.25rem;padding:0 0 2.75rem calc(var(--no) + 1.15rem)}.path li:last-child{padding-bottom:0}.path .no{position:absolute;left:0;top:0}.path h3{margin:0;padding-top:.75rem}
   .path li:not(:last-child):nth-child(n)::before,.path li:not(:last-child):nth-child(n)::after{display:block;left:calc(var(--no)/2 - 1px);right:auto;top:var(--no);bottom:0;width:2px;height:auto}
   .path li::before{background:repeating-linear-gradient(#B9C9EE 0 6px,transparent 6px 12px)}.path .wait{--sx:1;--sy:0}
   .steps ol>li{grid-template-columns:minmax(0,1fr);gap:1.4rem;padding-block:2.5rem}.pw,.step-pic{grid-column:1;order:-1;margin-bottom:.75rem}.steps .n{font-size:6.25rem}
-  .wide img{aspect-ratio:4/3}.faq details p{padding-right:0}
+  .wide img{aspect-ratio:4/3}.ban img{aspect-ratio:1310/672}.faq details p{padding-right:0}
 }
 @media (min-width:2200px){html{font-size:118%}}
 @media (max-height:520px) and (min-width:600px){.hero-txt{padding-block:1.5rem 2rem}.hand{--hh:52vw}.hero h1{font-size:5.2vw}}
